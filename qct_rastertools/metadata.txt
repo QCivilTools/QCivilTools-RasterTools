@@ -1,0 +1,27 @@
+[general]
+name=QCT Raster Tools
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99.0
+description=Merge several rasters in a chosen order, or clip / resample / reproject a single raster, with crop and hide zones drawn on the map. Part of the QCivilTools suite.
+version=1.1.0
+author=Dat Vu
+email=datmast@gmail.com
+homepage=https://github.com/QCivilTools/QCivilTools-RasterTools
+tracker=https://github.com/QCivilTools/QCivilTools-RasterTools/issues
+repository=https://github.com/QCivilTools/QCivilTools-RasterTools
+
+about=Registers under QCivilTools > Raster Tools: one window whose job follows the number of input rasters. With two or more rasters it merges them into one GeoTIFF in the order you set: row 1 is the top of the stack and each row below goes underneath, so higher rows win where rasters overlap; the bottom (last) row sets the output CRS and grid. With one raster it clips, resamples and/or reprojects that raster. Features: add rasters from the layers selected in the Layers panel (or all loaded rasters) or from files, with each entry's CRS shown; reorder with move up/move down; output resolution in metres (finest input, coarsest input, or custom to resample); resample method (nearest, bilinear, cubic); optional NoData value or each input's own; output CRS from the bottom raster or the current map canvas CRS; an "assume all inputs share the same CRS" option for inputs with a mislabelled or local/engineering CRS; an exact-copy option for merging, clipping or hiding with no resampling, which copies pixels unchanged onto the bottom raster's grid (crop and hide zones snapped to whole pixels), and stops with a clear message if the inputs differ in CRS, pixel size, grid alignment, band count or data type; any number of crop zones (keep only the area inside them) and hide zones (cut these areas out), each drawn live on the map as a box (drag, or click-move-click) or polygon (with undo), or taken from a loaded layer (a polygon layer's features, or any layer's extent), and kept visible on the map as red overlays while the window is open; crop zones are unioned and hide zones subtracted into one cutline, and the output extent is snapped to whole cells of the output resolution you set (on the bottom raster's own grid when its CRS and resolution are kept, otherwise on round multiples of the resolution); masked areas become NoData, an alpha band for 8-bit imagery, or -9999; a pre-flight check that warns (without blocking) about mismatched CRSs, no overlap, non-metric units, outputs over 1 GB, or a single-raster run that would change nothing; temporary-file output when no file is given; compressed tiled GeoTIFF output loaded onto the map on completion.
+
+changelog=1.1.0 - First approved release. One window for raster merging and clipping on QGIS 3.16 to 4.x: 2+ rasters are merged in list order (row 1 = top, last row = bottom; the bottom row sets the output CRS and grid), 1 raster is clipped, resampled or reprojected; any number of crop and hide zones drawn live on the map (box or polygon) or taken from a layer, shown as red overlays; output snapped to whole cells of the set resolution; Exact copy option (no resampling) for same-resolution rasters, with or without zones; pre-flight warnings for CRS mismatch, no overlap, non-metric units and outputs over 1 GB; compressed tiled GeoTIFF output, or a temporary file when no output is given.
+    1.0.3 - Exact copy (no resampling) now works with crop and hide zones too: merge several same-resolution TIFFs and/or clip or hide areas, with pixels copied unchanged and zone edges snapped to whole pixels of the bottom raster's grid.
+    1.0.2 - Stack order reversed: row 1 is now the top and the last row the bottom; the bottom row still sets the output CRS and grid. New Exact copy option (no resampling) when there are no crop or hide zones, with checks for matching CRS, pixel size, grid alignment, band count and data type.
+    1.0.1 - QGIS 4.x (Qt6) support: one build now runs on QGIS 3.16 to 4.x (qgisMaximumVersion=4.99.0); scoped geometry-type enum chosen for the running QGIS version; map tools read the click position with QgsMapMouseEvent.mapPoint(); licence changed to GPL-3.0-or-later; plugin folder renamed to qct_rastertools.
+    1.0.0 - QCT Raster Tools: single window that merges 2+ rasters in a chosen order or clips / resamples / reprojects 1 raster; multiple crop and hide zones drawn live on the map (box or polygon) or taken from a layer, shown as red overlays; clipping snapped to whole cells of the set output resolution; CRS/overlap/size pre-flight checks; temporary-file default output.
+
+tags=raster,merge,mosaic,stack,combine,clip,crop,mask,hide zone,resample,reproject,overlap,gdal,warp,geotiff
+category=Raster
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=no
